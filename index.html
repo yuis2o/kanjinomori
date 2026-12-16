@@ -792,6 +792,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 
 /* One date and three new items are visible without opening anything. */
+.contact-link{display:flex;justify-content:flex-end}
+.contact-link a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;font-size:15px;color:#286b51;text-decoration:none;border-radius:8px}
+.contact-link a:hover{text-decoration:underline}
+#updates[hidden]+.contact-link{display:none}
+#updates:not([hidden])+.contact-link+.listings{padding-top:5px}
+@media(max-width:719px){.contact-link a{font-size:14px}}
 .updates{margin-top:14px;background:#fffefa;border:1.5px solid #d7e7d4;border-radius:20px;box-shadow:var(--shade);padding:0 20px 12px;color:var(--deep)}
 .updates-bar,.updates-bar h2{display:flex;align-items:center}
 .updates-bar{justify-content:space-between;border-bottom:1px dashed #c9dfc9;margin-bottom:6px}
@@ -828,6 +834,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
    <path d="M6 16Q14 15 27 22Q38 16 48 16V38Q38 38 27 44Q16 38 6 38ZM27 23V44" fill="#fffcf2"/>
   </g>
   <path d="M36 19l6-2v14l-3-2l-3 4Z" fill="#ffb922"/>
+ </symbol>
+ <symbol id="mail" viewBox="0 0 24 24">
+  <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+   <rect x="2" y="5" width="20" height="14" rx="3" fill="#e2f4de"/>
+   <path d="m3 7 9 6 9-6" fill="#fffefa"/>
+  </g>
  </symbol>
  <symbol id="search" viewBox="0 0 24 24">
   <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="10.3" cy="10.3" r="7.5"/><path d="M16 16L22 22"/></g>
@@ -1033,6 +1045,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <div id="news-feed" class="news-feed" tabindex="0" role="region" aria-label="新しい順の更新履歴">
    <time datetime="2026-12-16">2026年12月16日</time>
    <ul>
+    <li>こまったことや 感想を 送れるよ。</li>
     <li>よみを 自分で わけられるよ。</li>
     <li>熟語の ヒントを はずしたよ。</li>
     <li>更新履歴の 字の 太さを そろえたよ。</li>
@@ -1049,6 +1062,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
    </ul>
   </div>
  </section>
+ <div class="wrap contact-link">
+  <a href="https://tally.so/r/Z9V9d5" referrerpolicy="no-referrer" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>不具合・要望・感想を送る</a>
+ </div>
  <section class="wrap listings" aria-labelledby="heading">
   <div class="section-bar">
    <h2 aria-live="polite"><svg class="icon" aria-hidden="true"><use href="#book"/></svg><span id="heading">漢字のいちらん</span><span id="count"></span></h2>
